@@ -1,5 +1,7 @@
 # Karam Alnajjar, portfolio
 
+**Live: [karamnajj.github.io](https://karamnajj.github.io)**
+
 One page, one GPU particle system. The same 65,536 grains form my name, a muscle recovery map, 4,122 classified tweets and a Chladni figure, and scroll position alone decides which.
 
 ![The top of the page: the name Karam Alnajjar made of dark grains on a pale ground](docs/screenshot.png)
@@ -25,7 +27,7 @@ npm run dev
 | `npm run check` | strict type-check |
 | `npm test` | Playwright tests. Build first, and run `npx playwright install chromium-headless-shell` once |
 
-Set `SITE_URL` when building for a real address. Vercel, Netlify and Cloudflare Pages are picked up on their own.
+Every push to `main` is type-checked, built and tested on GitHub. If all of it passes, the site goes live on GitHub Pages. The address is set as `SITE_URL` in the workflow.
 
 ## Architecture
 
