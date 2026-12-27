@@ -24,6 +24,14 @@ if (navigator.clipboard) {
   });
 }
 
+// The static version swaps a rendered picture where the live one repaints its grains.
+function setStill(name: string, from: RegExp, to: string): void {
+  for (const el of document.querySelectorAll<HTMLImageElement | HTMLSourceElement>(`[data-still="${name}"]`)) {
+    const key = el instanceof HTMLImageElement ? 'src' : 'srcset';
+    el.setAttribute(key, el.getAttribute(key)!.replace(from, to));
+  }
+}
+
 // Recovery map
 const rows = [...document.querySelectorAll<HTMLButtonElement>('[data-muscle]')];
 const nameOf = $('#muscle-name'), stateOf = $('#muscle-state');
@@ -48,7 +56,7 @@ function show(muscle: Muscle | null): void {
 }
 
 for (const input of document.querySelectorAll<HTMLInputElement>('input[name="day"]')) {
-  input.addEventListener('change', () => { day = Number(input.value); paintMuscles(); show(selected); });
+  input.addEventListener('change', () => { day = Number(input.value); paintMuscles(); show(selected); setStill('figure', /-\d/, `-${day}`); });
 }
 function select(muscle: Muscle | null): void {
   selected = muscle;
@@ -79,6 +87,7 @@ for (const input of document.querySelectorAll<HTMLInputElement>('input[name="mod
     $('#model-accuracy').textContent = input.dataset.accuracy ?? '';
     for (const el of document.querySelectorAll<HTMLElement>('[data-lane]')) el.textContent = el.dataset[model] ?? '';
     field?.setModel(model);
+    setStill('sequence', /phrases|tweets/, model);
   });
 }
 

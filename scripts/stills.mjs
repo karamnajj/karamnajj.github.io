@@ -18,23 +18,26 @@ async function open(width, height, scale) {
   return page;
 }
 
-async function still(form, name) {
-  const page = await open(1440, 900, 1.5);
+async function still(form, name, { size = [1440, 900], scale = 1.25, radio, quality = 62 } = {}) {
+  const page = await open(...size, scale);
   await page.addStyleTag({ content: 'html,body,#contact{background:transparent!important}.over *,.bar,.colophon{visibility:hidden!important}' });
+  if (radio) await page.evaluate(([n, v]) => document.querySelector(`input[name="${n}"][value="${v}"]`).click(), radio);
   const clip = await page.evaluate(async (f) => {
     const el = document.querySelector(`[data-form="${f}"]`);
     if (f === 'rest') scrollTo(0, document.body.scrollHeight);
     else { const r = el.getBoundingClientRect(); scrollBy(0, r.top + r.height / 2 - innerHeight * 0.53); }
-    window.__field.yaw = -0.55;
+    const box = el.getBoundingClientRect();
+    if (f === 'plate') el.style.transform = 'scale(0.74)'; // corners reach past the slot when it's turned
     window.__field.quiet.length = 0; // nothing to protect: the text is hidden
-    await new Promise((r) => setTimeout(r, 1200));
+    await new Promise((r) => setTimeout(r, 2600));
     window.__field.yaw = -0.45;
     await new Promise((r) => setTimeout(r, 60));
-    const r = el.getBoundingClientRect();
-    return { x: Math.max(0, r.x), y: Math.max(0, r.y), width: Math.min(1440, r.width), height: Math.min(900 - Math.max(0, r.y), r.height) };
+    const y = Math.max(0, box.y);
+    return { x: Math.max(0, box.x), y, width: Math.min(innerWidth, box.width), height: Math.min(innerHeight - y, box.height) };
   }, form);
   const png = await page.screenshot({ clip, omitBackground: true });
-  const info = await sharp(png).webp({ quality: 72, alphaQuality: 70 }).toFile(`public/stills/${name}.webp`);
+  await page.close();
+  const info = await sharp(png).webp({ quality, alphaQuality: 60, effort: 6 }).toFile(`public/stills/${name}.webp`);
   console.log(name, info.width, info.height, `${Math.round(info.size / 1024)} kB`);
 }
 
@@ -46,9 +49,19 @@ async function shot(path, width, height, scale, css) {
   await sharp(await page.screenshot()).png({ palette: true, quality: 85 }).toFile(path);
 }
 
-await Promise.all([
-  still('figure', 'figure'), still('sequence', 'sequence'), still('plate', 'plate'), still('rest', 'rest'),
-  shot('public/og.png', 1200, 630, 1, '.bar,.actions{display:none!important}.hero .wrap{padding-top:0!important}'),
-  shot('docs/screenshot.png', 1440, 900, 1, ''),
-]);
+const phone = { size: [390, 844], scale: 2 };
+const jobs = [
+  ...[0, 1, 2, 3].map((d) => () => still('figure', `figure-${d}`, { radio: ['day', String(d)] })),
+  ...['tweets', 'phrases'].flatMap((m) => [
+    () => still('sequence', `sequence-${m}`, { radio: ['model', m], quality: 45, scale: 1 }),
+    () => still('sequence', `sequence-${m}-narrow`, { ...phone, radio: ['model', m], quality: 45 }),
+  ]),
+  () => still('plate', 'plate'),
+  () => still('rest', 'rest'),
+  () => still('rest', 'rest-narrow', phone),
+  () => shot('public/og.png', 1200, 630, 1, '.bar,.actions{display:none!important}.hero .wrap{padding-top:0!important}'),
+  () => shot('docs/screenshot.png', 1440, 900, 1, ''),
+];
+// Four pages at a time, so the laptop keeps its memory.
+await Promise.all([0, 1, 2, 3].map(async () => { while (jobs.length) await jobs.shift()(); }));
 await browser.close();

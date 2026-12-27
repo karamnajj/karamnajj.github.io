@@ -15,6 +15,18 @@ test('reduced motion gets stills and never loads the 3D code', async ({ page }) 
   }
 });
 
+test('the static pictures follow the controls', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.getByRole('radio', { name: '3 days' }).check({ force: true });
+  await page.getByRole('radio', { name: 'picked phrases' }).check({ force: true });
+  for (const [form, file] of [['figure', 'figure-3'], ['sequence', 'sequence-phrases']]) {
+    const image = page.locator(`img[data-still="${form}"]`);
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((i: HTMLImageElement) => (i.naturalWidth > 0 ? i.currentSrc : ''))).toContain(`${file}.webp`);
+  }
+});
+
 test('no WebGL gets the same static page', async ({ page }) => {
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;

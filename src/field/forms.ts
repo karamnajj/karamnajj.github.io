@@ -99,6 +99,27 @@ function rings(count: number, random: () => number): Float32Array {
   return out;
 }
 
+/**
+ * Pair each plate grain with a ring grain in about the same direction, inner with inner and outer
+ * with outer. The lines then bend into rings, where random pairs would only cross as noise.
+ */
+function pairByDirection(from: Float32Array, to: Float32Array, count: number): Float32Array {
+  const rank = (p: Float32Array): Uint32Array => {
+    const angle = new Float32Array(count), radius = new Float32Array(count), ids = new Uint32Array(count);
+    for (let i = 0; i < count; i++) {
+      const x = p[i * 4]!, y = p[i * 4 + 1]!;
+      angle[i] = Math.atan2(y, x); radius[i] = Math.hypot(x, y); ids[i] = i;
+    }
+    ids.sort((a, b) => angle[a]! - angle[b]!);
+    const wedge = Math.ceil(count / 180);
+    for (let s = 0; s < count; s += wedge) ids.subarray(s, s + wedge).sort((a, b) => radius[a]! - radius[b]!);
+    return ids;
+  };
+  const a = rank(from), b = rank(to), out = new Float32Array(to.length);
+  for (let i = 0; i < count; i++) out.set(to.subarray(b[i]! * 4, b[i]! * 4 + 4), a[i]! * 4);
+  return out;
+}
+
 export function buildForms(count: number): FormData {
   const random = createRandom(7);
   const order = sharedOrder(count);
@@ -118,7 +139,7 @@ export function buildForms(count: number): FormData {
     return arrange([wide], count, (i) => wide[i * 4]! + (jitter() - 0.5) * 0.3, order)[0]!;
   };
   const busy = sortPlate(plate(count, 7, 3, 0.0085, random));
-  const calm = sortPlate(rings(count, random));
+  const calm = pairByDirection(busy, sortPlate(rings(count, random)), count);
   const plates = new Float32Array(count * 4);
   const seeds = new Float32Array(count * 4);
   for (let i = 0; i < count; i++) {

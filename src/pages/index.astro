@@ -79,7 +79,7 @@ const days = ['Today', '1 day', '2 days', '3 days'];
     <a class="skip" href="#main">Skip to content</a>
     <canvas id="field" aria-hidden="true"></canvas>
 
-    <header class="bar" data-quiet>
+    <header class="bar">
       <a class="mark" href="#top">Karam Alnajjar</a>
       <nav aria-label="Main">
         <a href="#projects">Projects</a>
@@ -143,7 +143,7 @@ const days = ['Today', '1 day', '2 days', '3 days'];
           <div class="stage">
             <figure class="body" aria-labelledby="body-caption">
               <div class="slot figure-slot" data-form="figure">
-                <img class="still" src="/stills/figure.webp" alt="A standing figure made of pigment grains. Chest and upper back are red for tired, legs are ochre for recovering, abs and forearms are green for fresh." width="900" height="1200" loading="lazy" />
+                <img class="still" data-still="figure" src="/stills/figure-0.webp" alt="A standing figure made of pigment grains. Chest and upper back are red for tired, legs are ochre for recovering, abs and forearms are green for fresh." width="900" height="1200" loading="lazy" />
               </div>
               <figcaption id="body-caption" data-quiet>
                 <p class="readout" aria-live="polite">
@@ -182,7 +182,7 @@ const days = ['Today', '1 day', '2 days', '3 days'];
         </div>
 
         <div class="over wrap">
-          <ul class="screens" aria-label="Screens from the app, showing demo data">
+          <ul class="screens" tabindex="0" aria-label="Screens from the app, showing demo data">
             <li><Image src={tiBody} widths={[320, 480, 640]} sizes="(max-width: 700px) 70vw, 30vw" alt="Body map screen with front and back views coloured by recovery" /><p data-quiet>Recovery map</p></li>
             <li><Image src={tiStats} widths={[320, 480, 640]} sizes="(max-width: 700px) 70vw, 30vw" alt="Analytics screen with a personal record, streak and weekly load" /><p data-quiet>Records and load</p></li>
             <li><Image src={tiHistory} widths={[320, 480, 640]} sizes="(max-width: 700px) 70vw, 30vw" alt="Workout history screen listing sets, weights and records" /><p data-quiet>Workout history</p></li>
@@ -197,7 +197,7 @@ const days = ['Today', '1 day', '2 days', '3 days'];
           <figure aria-labelledby="flow-caption">
             <div class="flow">
               <div class="slot flow-slot" data-form="sequence">
-                <img class="still" src="/stills/sequence.webp" alt="A stream of grains splits into three lanes: predicted negative, neutral and positive. Grains in the wrong lane keep the colour of their true label." width="1600" height="700" loading="lazy" />
+                <picture><source media="(max-width: 860px)" srcset="/stills/sequence-tweets-narrow.webp" data-still="sequence" /><img class="still" data-still="sequence" src="/stills/sequence-tweets.webp" alt="A stream of grains splits into three lanes: predicted negative, neutral and positive. Grains in the wrong lane keep the colour of their true label." width="1600" height="700" loading="lazy" /></picture>
               </div>
               <ul class="lanes">
                 {lanes.slice().reverse().map((l) => {
@@ -321,7 +321,7 @@ const days = ['Today', '1 day', '2 days', '3 days'];
           </ul>
         </div>
         <div class="slot rest-slot" data-form="rest">
-          <img class="still" src="/stills/rest.webp" alt="" width="1600" height="600" loading="lazy" />
+          <picture><source media="(max-width: 860px)" srcset="/stills/rest-narrow.webp" /><img class="still" src="/stills/rest.webp" alt="" width="1600" height="600" loading="lazy" /></picture>
         </div>
         <p class="over wrap colophon" data-quiet>Built with Claude, from my brief. Fonts: Anybody and Instrument Sans.</p>
       </section>

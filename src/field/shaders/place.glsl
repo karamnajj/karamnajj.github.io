@@ -100,9 +100,9 @@ Grain place(ivec2 id) {
   } else {
     order = length(texelFetch(uPlates, id, 0).xy) * 0.7;
     mouth = mix(a.xy, b.xy, 0.5);
-    narrow = 0.0; swirl = 20.0;
+    narrow = 0.0; swirl = 9.0;
   }
-  order = mix(order, seed.x, 0.42);
+  order = mix(order, seed.x, from == 3 ? 0.12 : 0.42);
 
   const float span = 0.48;  // each grain's trip takes about half of the scroll distance
   float local = clamp((t - order * (1.0 - span)) / span, 0.0, 1.0);

@@ -114,7 +114,7 @@ export class Field {
       uniforms: {
         ...this.shared,
         uPointer: { value: new Vector4() },
-        uPresence: { value: 0 },
+        uPresence: { value: 0 }, uPush: { value: 1 },
         uReach: { value: 90 },
         uDelta: { value: 1 / 60 },
       },
@@ -142,7 +142,7 @@ export class Field {
         uRegions: { value: REGIONS.map(() => paint('ink-soft')) },
         uHover: { value: -1 },
         uHoverMix: { value: 0 },
-        uQuiet: { value: Array.from({ length: 16 }, () => new Vector4()) },
+        uQuiet: { value: Array.from({ length: 28 }, () => new Vector4()) },
         uQuietCount: { value: 0 },
         uInk: { value: paint('ink') },
         uGround: { value: paint('ground') },
@@ -308,6 +308,7 @@ export class Field {
     p.vx *= Math.exp(-dt * 9);
     p.vy *= Math.exp(-dt * 9);
     u.uPresence!.value += ((p.inside ? 1 : 0) - (u.uPresence!.value as number)) * (1 - Math.exp(-dt * 8));
+    u.uPush!.value = 1 - 0.88 * Math.max(0, 1 - Math.abs(this.stage - 1) * 2);
     // Two fixed-ish half steps keep the spring stable when a frame is late.
     u.uDelta!.value = dt / 2;
     for (let i = 0; i < 2; i++) {

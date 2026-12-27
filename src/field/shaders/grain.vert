@@ -7,7 +7,7 @@ uniform float uArrive;      // 0 to 1 once, when the field first appears
 uniform vec3 uRegions[20];
 uniform float uHover;       // region index, -1 for none
 uniform float uHoverMix;
-uniform vec4 uQuiet[16];    // text rectangles: centre and half size
+uniform vec4 uQuiet[28];    // text rectangles: centre and half size
 uniform int uQuietCount;
 uniform vec3 uInk;
 uniform vec3 uGround;
@@ -58,7 +58,9 @@ void main() {
   float clear = 1.0;
   for (int i = 0; i < uQuietCount; i++) {
     vec2 d = abs(screen - uQuiet[i].xy) - uQuiet[i].zw;
-    clear = min(clear, smoothstep(0.0, 40.0, max(d.x, d.y)));
+    float away = length(max(d, 0.0)) + min(max(d.x, d.y), 0.0);
+    // Each grain has its own reach, so the clearing has a loose edge and not a box around it.
+    clear = min(clear, smoothstep(4.0, 14.0 + 96.0 * seed.y, away));
   }
   alpha *= mix(0.035, 1.0, clear);
 

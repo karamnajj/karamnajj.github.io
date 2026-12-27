@@ -92,9 +92,9 @@ p { max-width: 62ch; text-wrap: pretty; }
 /* A slot is an empty box. The particle system reads its rectangle and fills it. */
 .slot { position: relative; }
 .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+[data-form="rest"] .still { object-fit: cover; mask-image: linear-gradient(#000 82%, transparent); }
 .field .still { display: none; }
-.needs-field { display: none; }
-.field .needs-field { display: revert; }
+html:not(.field) .needs-field { display: none !important; }
 [hidden] { display: none !important; }
 
 @media (prefers-reduced-motion: reduce) {

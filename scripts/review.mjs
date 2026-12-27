@@ -21,7 +21,7 @@ await Promise.all(widthArg.split(',').flatMap((w) => [stages, sections].map(asyn
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: width < 600 ? 2 : 1 });
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log(w, m.text().slice(0, 600)); });
   page.on('pageerror', (e) => console.log(w, 'pageerror', e.message));
-  await page.goto('http://localhost:4321/');
+  await page.goto(process.env.BASE ?? 'http://localhost:4330/');
   await page.waitForFunction(() => document.documentElement.classList.contains('field-live'), null, { timeout: 20000 });
   await page.addStyleTag({ content: 'html{scroll-behavior:auto!important}' });
   await page.waitForTimeout(1300);
