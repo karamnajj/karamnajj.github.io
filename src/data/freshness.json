@@ -1,0 +1,308 @@
+{
+ "muscles": [
+  {
+   "id": "chest_upper",
+   "name": "Upper Chest",
+   "states": [
+    "recently_trained",
+    "recently_trained",
+    "moderate",
+    "moderate"
+   ],
+   "daysSince": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "chest_mid",
+   "name": "Mid Chest",
+   "states": [
+    "recently_trained",
+    "recently_trained",
+    "moderate",
+    "moderate"
+   ],
+   "daysSince": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "chest_lower",
+   "name": "Lower Chest",
+   "states": [
+    "moderate",
+    "fresh",
+    "fresh",
+    "fresh"
+   ],
+   "daysSince": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "anterior_deltoid",
+   "name": "Front Delts",
+   "states": [
+    "moderate",
+    "fresh",
+    "fresh",
+    "fresh"
+   ],
+   "daysSince": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "lateral_deltoid",
+   "name": "Side Delts",
+   "states": [
+    "recently_trained",
+    "recently_trained",
+    "moderate",
+    "moderate"
+   ],
+   "daysSince": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "posterior_deltoid",
+   "name": "Rear Delts",
+   "states": [
+    "recently_trained",
+    "moderate",
+    "moderate",
+    "fresh"
+   ],
+   "daysSince": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "biceps",
+   "name": "Biceps",
+   "states": [
+    "recently_trained",
+    "moderate",
+    "fresh",
+    "fresh"
+   ],
+   "daysSince": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "triceps",
+   "name": "Triceps",
+   "states": [
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh"
+   ],
+   "daysSince": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "forearms",
+   "name": "Forearms",
+   "states": [
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh"
+   ],
+   "daysSince": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "rectus_abdominis",
+   "name": "Abs",
+   "states": [
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh"
+   ],
+   "daysSince": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "obliques",
+   "name": "Obliques",
+   "states": [
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh"
+   ],
+   "daysSince": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "rhomboids",
+   "name": "Upper Back",
+   "states": [
+    "high_recent_exposure",
+    "recently_trained",
+    "moderate",
+    "moderate"
+   ],
+   "daysSince": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "latissimus_dorsi",
+   "name": "Lats",
+   "states": [
+    "recently_trained",
+    "moderate",
+    "moderate",
+    "moderate"
+   ],
+   "daysSince": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "spinal_erectors",
+   "name": "Lower Back",
+   "states": [
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh"
+   ],
+   "daysSince": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "gluteus",
+   "name": "Glutes",
+   "states": [
+    "moderate",
+    "moderate",
+    "moderate",
+    "moderate"
+   ],
+   "daysSince": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "quadriceps",
+   "name": "Quads",
+   "states": [
+    "moderate",
+    "moderate",
+    "moderate",
+    "moderate"
+   ],
+   "daysSince": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "hamstrings",
+   "name": "Hamstrings",
+   "states": [
+    "moderate",
+    "moderate",
+    "moderate",
+    "moderate"
+   ],
+   "daysSince": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "calves",
+   "name": "Calves",
+   "states": [
+    "moderate",
+    "moderate",
+    "fresh",
+    "fresh"
+   ],
+   "daysSince": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "adductors",
+   "name": "Inner Thighs",
+   "states": [
+    "fresh",
+    "fresh",
+    "fresh",
+    "fresh"
+   ],
+   "daysSince": [
+    3,
+    4,
+    5,
+    6
+   ]
+  }
+ ]
+}
