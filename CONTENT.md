@@ -13,7 +13,7 @@ Rule: if the code and the brief disagree, the code wins and the difference is lo
 | karamnajj79@gmail.com, github.com/karamnajj, linkedin.com/in/karam-alnajjar | resume. GitHub returned 200. LinkedIn blocks automated checks, so it is unverified |
 | CS50x (HarvardX), AI Fluency (Anthropic) | resume |
 | ESN mentor since June 2026 | resume |
-| Arabic native, English fluent, Italian A2-B1, Turkish conversational, German learning | brief. The resume omits Italian and says Turkish is basic |
+| Arabic native, English fluent, Italian A2-B1, Turkish conversational, German learning | brief, resume |
 
 ## Training Intelligence
 

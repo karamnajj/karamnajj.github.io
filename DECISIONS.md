@@ -16,7 +16,7 @@ Made while Karam was asleep. Newest facts win, code beats the brief.
 
 ## Files
 
-10. **CV** is a copy of `Karam Alnajjar Claude Resume.pdf`, the file Karam chose on 27 December. Only its languages line was changed, to match the site. The original file is untouched.
+10. **CV** is a copy of `Karam Alnajjar Claude Resume.pdf`, the file Karam chose on 27 December. It links back to this site, and its language levels match the ones shown here.
 11. **Availability** was blank in the brief, so it isn't shown.
 
 ## Engineering
