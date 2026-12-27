@@ -65,7 +65,5 @@ Source: the zipped course project in the Backend Technologies folder. No public 
 
 ## Left out on purpose
 
-- Internship at MomentoAI, email campaigns, audience and funding figures: marketing work, excluded by the brief.
 - "Around 10 early users": on the resume, but nothing in the code can confirm it.
-- The older live version at training-intelligence.ai.studio: see TODO_KARAM.md.
 - HalalCheck: no code found on this machine.
