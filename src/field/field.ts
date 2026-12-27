@@ -162,6 +162,8 @@ export class Field {
     this.resize();
     this.stats.grains = this.count;
 
+    // Phones change the viewport height when the address bar slides away.
+    new ResizeObserver(() => this.resize()).observe(canvas);
     canvas.addEventListener('webglcontextlost', this.handleLost);
     canvas.addEventListener('webglcontextrestored', this.handleRestored);
     document.addEventListener('visibilitychange', this.handleVisibility);
@@ -188,7 +190,8 @@ export class Field {
 
   /** Rebuild what depends on layout. Width changes re-sample the name. */
   resize(): void {
-    const w = document.documentElement.clientWidth, h = window.innerHeight;
+    const w = this.options.canvas.clientWidth, h = this.options.canvas.clientHeight;
+    if (w === 0 || h === 0) return;
     const widthChanged = w !== this.view.x;
     this.view.set(w, h);
     const ratio = Math.min(window.devicePixelRatio || 1, w < 860 ? 2 : 1.75);
@@ -208,10 +211,10 @@ export class Field {
       Math.min(max, Math.max(min, Math.sqrt(area / (this.count * share)) * k));
     const tall = Math.min(figure.height * 0.94, figure.width * 2);
     return [
-      cover(name.width * name.height * 0.55, 1, 1.85, 1.3, 4),
-      cover(tall * tall * 0.16, 0.5, 1.75, 1.6, 4),
-      cover(sequence.width * sequence.height * 0.25, 1, 1.3, 1.5, 2.6),
-      1.9, 1.9,
+      cover(name.width * name.height * 0.55, 1, 2.15, 1.7, 4.4),
+      cover(tall * tall * 0.16, 0.5, 2.05, 1.8, 4.4),
+      cover(sequence.width * sequence.height * 0.25, 1, 1.75, 1.8, 3),
+      2, 2,
     ];
   }
 

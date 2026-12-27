@@ -15,22 +15,23 @@ const sections = [['10-ti-copy', '.decision'], ['11-screens', '.screens'], ['12-
   ['13-more', '.pair'], ['14-skills', '#skills'], ['15-about', '#about']];
 
 const browser = await chromium.launch({ args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
-await Promise.all(widthArg.split(',').map(async (w) => {
+// Two pages per width share the work: one for the forms, one for the sections.
+await Promise.all(widthArg.split(',').flatMap((w) => [stages, sections].map(async (part) => {
   const [width, height] = sizes[w];
-  const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: width < 600 ? 2 : 1 });
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log(w, m.text().slice(0, 600)); });
   page.on('pageerror', (e) => console.log(w, 'pageerror', e.message));
   await page.goto('http://localhost:4321/');
   await page.waitForFunction(() => document.documentElement.classList.contains('field-live'), null, { timeout: 20000 });
   await page.addStyleTag({ content: 'html{scroll-behavior:auto!important}' });
   await page.waitForTimeout(1300);
-  if (w === '1440') console.log(await page.evaluate(() => {
+  if (w === '1440' && part === stages) console.log(await page.evaluate(() => {
     const gl = document.createElement('canvas').getContext('webgl2');
     return gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER);
   }));
-  const shoot = async (name) => { await page.waitForTimeout(650); await page.screenshot({ path: `${out}/${w}-${name}.png` }); };
+  const shoot = async (name) => { await page.waitForTimeout(450); await page.screenshot({ path: `${out}/${w}-${name}.png` }); };
   for (const [name, stage] of stages) {
-    if (names && !names.includes(name)) continue;
+    if (part !== stages || (names && !names.includes(name))) continue;
     // Find the scroll position for a stage by bisection: stage only ever grows with scroll.
     await page.evaluate(async (target) => {
       const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -47,11 +48,11 @@ await Promise.all(widthArg.split(',').map(async (w) => {
     await shoot(name);
   }
   for (const [name, selector] of sections) {
-    if (names && !names.includes(name)) continue;
+    if (part !== sections || (names && !names.includes(name))) continue;
     await page.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); scrollBy(0, r.top - 100); }, selector);
     await shoot(name);
   }
   console.log(w, 'stats', JSON.stringify(await page.evaluate(() => window.__field.stats)),
     'overflow', await page.evaluate(() => document.documentElement.scrollWidth - innerWidth));
-}));
+})));
 await browser.close();

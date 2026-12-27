@@ -81,6 +81,24 @@ function plate(count: number, n: number, m: number, spread: number, random: () =
   return out;
 }
 
+/**
+ * A round plate driven from its centre settles into plain rings. Radii follow the zeros of the
+ * Bessel function J0, which describes a round vibrating membrane.
+ */
+function rings(count: number, random: () => number): Float32Array {
+  const zeros = [2.405, 5.52, 8.654, 11.792];
+  const out = new Float32Array(count * 2);
+  const all = zeros.reduce((s, z) => s + z, 0);
+  for (let i = 0; i < count; i++) {
+    let pickAt = random() * all, k = 0; // longer rings get more sand
+    while (k < 3 && pickAt > zeros[k]!) pickAt -= zeros[k++]!;
+    const r = zeros[k]! / 11.792 + gaussian(random) * 0.0085, a = random() * Math.PI * 2;
+    out[i * 2] = Math.cos(a) * r;
+    out[i * 2 + 1] = Math.sin(a) * r;
+  }
+  return out;
+}
+
 export function buildForms(count: number): FormData {
   const random = createRandom(7);
   const order = sharedOrder(count);
@@ -100,7 +118,7 @@ export function buildForms(count: number): FormData {
     return arrange([wide], count, (i) => wide[i * 4]! + (jitter() - 0.5) * 0.3, order)[0]!;
   };
   const busy = sortPlate(plate(count, 7, 3, 0.0085, random));
-  const calm = sortPlate(plate(count, 4, 2, 0.0095, random));
+  const calm = sortPlate(rings(count, random));
   const plates = new Float32Array(count * 4);
   const seeds = new Float32Array(count * 4);
   for (let i = 0; i < count; i++) {

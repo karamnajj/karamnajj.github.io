@@ -111,7 +111,7 @@ async function startField(): Promise<void> {
     paintMuscles();
     const checked = document.querySelector<HTMLInputElement>('input[name="model"]:checked');
     field.setModel((checked?.value ?? 'tweets') as 'phrases' | 'tweets');
-    (window as Window & { __field?: Field }).__field = field;
+    Object.assign(window, { __field: field }); // read by the tests and capture scripts
   } catch (error) {
     console.warn('Particle layer unavailable, showing the static version.', error);
     root.classList.remove('field', 'field-live');

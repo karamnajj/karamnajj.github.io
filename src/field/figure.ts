@@ -154,6 +154,24 @@ export function sampleFigure(count: number, seed: number): FigurePoints {
     4 * Math.PI * (((a * b) ** 1.6 + (a * c) ** 1.6 + (b * c) ** 1.6) / 3) ** (1 / 1.6));
   const totalArea = area.reduce((s, a) => s + a, 0);
 
+  // Random points clump. Keep a minimum distance between neighbours, looked up in a hash grid,
+  // and relax it whenever new points stop fitting.
+  const cell = 0.03;
+  const grid = new Map<number, number[]>();
+  const key = (i: number, j: number, k: number) => (i + 128) * 262144 + (j + 64) * 256 + (k + 128);
+  let spacing = 4.2 / Math.sqrt(count), rejected = 0;
+  const crowded = (x: number, y: number, z: number): boolean => {
+    const i = Math.floor(x / cell), j = Math.floor(y / cell), k = Math.floor(z / cell);
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let c = -1; c <= 1; c++) {
+      for (const q of grid.get(key(i + a, j + b, k + c)) ?? []) {
+        const dx = positions[q * 4]! * FIGURE_HEIGHT - x, dy = (positions[q * 4 + 1]! + 0.5) * FIGURE_HEIGHT - y;
+        const dz = positions[q * 4 + 2]! * FIGURE_HEIGHT - z;
+        if (dx * dx + dy * dy + dz * dz < spacing * spacing) return true;
+      }
+    }
+    return false;
+  };
+
   let n = 0;
   for (let tries = 0; n < count && tries < count * 14; tries++) {
     let pick = random() * totalArea, k = 0;
@@ -173,6 +191,11 @@ export function sampleFigure(count: number, seed: number): FigurePoints {
     if (x < 0) continue;
     // Buried under other parts: this point would never be on the outside.
     if (skin(x, y, z) < -0.05) continue;
+    const side = random() < 0.5 ? -1 : 1;
+    if (crowded(x * side, y, z)) {
+      if (++rejected > count / 16) { rejected = 0; spacing *= 0.9; }
+      continue;
+    }
     let normal: Vec3 = [0, 0, 1];
     for (let i = 0; i < 2; i++) {
       normal = normalAt(x, y, z);
@@ -182,7 +205,9 @@ export function sampleFigure(count: number, seed: number): FigurePoints {
     const { region, gap } = ownerAt(x, y, z);
     if (region > 0 && gap < 0.022 && random() < 0.9) continue; // groove
     if (region === 0 && random() < 0.35) continue; // keep skin lighter than muscle
-    const side = random() < 0.5 ? -1 : 1;
+    const at = key(Math.floor((x * side) / cell), Math.floor(y / cell), Math.floor(z / cell));
+    const bucket = grid.get(at);
+    if (bucket) bucket.push(n); else grid.set(at, [n]);
     positions.set([(x * side) / FIGURE_HEIGHT, y / FIGURE_HEIGHT - 0.5, z / FIGURE_HEIGHT, region], n * 4);
     normals.set([normal[0] * side, normal[1], normal[2], 0], n * 4);
     n++;

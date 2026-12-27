@@ -79,40 +79,50 @@ Grain place(ivec2 id) {
   vec3 a = formAt(from, id, seed, flowA);
   vec3 b = formAt(from + 1, id, seed, flowB);
 
-  // Every change has its own order. Low values leave first.
+  // Every change has its own order, and pours through its own point. Low orders leave first.
   float order;
-  float sag = 0.0;      // how far the path dips, in pixels
-  float swirl = 0.0;    // how much the air moves them
+  vec4 into = uSlots[from + 1];
+  vec2 mouth;           // where the stream is narrowest
+  float narrow;         // how strongly it is drawn there
+  float swirl;          // how much the air moves the grains
   if (from == 0) {
-    order = clamp((b.y - uSlots[1].y) / uSlots[1].w + 0.5, 0.0, 1.0);  // body fills from the feet
-    sag = -70.0; swirl = 46.0;
+    order = clamp((b.y - into.y) / into.w + 0.5, 0.0, 1.0);  // the body fills from the feet
+    mouth = into.xy + vec2(0.0, into.w * 0.62);
+    narrow = 0.62; swirl = 34.0;
   } else if (from == 1) {
-    order = 1.0 - clamp((a.y - uSlots[1].y) / uSlots[1].w + 0.5, 0.0, 1.0);  // unravels from the head
-    sag = 60.0; swirl = 70.0;
+    order = flowB;  // the start of the sequence fills first
+    mouth = into.xy + vec2(into.z * 0.36, into.w * 0.8);
+    narrow = 0.9; swirl = 30.0;
   } else if (from == 2) {
-    order = 1.0 - flowA;  // the front of the stream leaves first
-    sag = -40.0; swirl = 34.0;
+    order = clamp(length(b.xy - into.xy) / into.w * 1.6, 0.0, 1.0);  // sand spreads from the middle
+    mouth = into.xy + vec2(0.0, into.w * 0.9);
+    narrow = 0.95; swirl = 22.0;
   } else {
-    order = length(texelFetch(uPlates, id, 0).xy) * 0.7;  // from the middle of the plate out
-    sag = 26.0; swirl = 18.0;
+    order = length(texelFetch(uPlates, id, 0).xy) * 0.7;
+    mouth = mix(a.xy, b.xy, 0.5);
+    narrow = 0.0; swirl = 20.0;
   }
-  order = mix(order, seed.x, 0.38);
+  order = mix(order, seed.x, 0.42);
 
-  const float span = 0.5;   // each grain's trip takes half of the scroll distance
+  const float span = 0.48;  // each grain's trip takes about half of the scroll distance
   float local = clamp((t - order * (1.0 - span)) / span, 0.0, 1.0);
   float ease = local * local * local * (local * (local * 6.0 - 15.0) + 10.0);
-  // Sideways motion leads, the vertical follows: that lag is what reads as weight.
-  float late = smoothstep(0.12, 1.0, local);
-  late = from == 0 || from == 2 ? late * late * (2.0 - late) : ease;
+  // Falling speeds up. Sideways motion leads and the drop follows: that lag reads as weight.
+  float drop = from == 3 ? ease : mix(ease, local * local, 0.45 * (1.0 - local));
 
+  // A quadratic curve from the old place to the new one, bent towards the mouth.
+  vec2 loose = (vec2(seed.y, seed.z) - 0.5) * vec2(0.16, 0.3) * into.w;
+  vec2 bend = mix((a.xy + b.xy) * 0.5, mouth + loose, narrow);
   float air = sin(local * PI);
-  vec3 p = vec3(mix(a.x, b.x, ease), mix(a.y, b.y, late), mix(a.z, b.z, ease));
+  vec3 p;
+  p.x = mix(mix(a.x, bend.x, ease), mix(bend.x, b.x, ease), ease);
+  p.y = mix(mix(a.y, bend.y, drop), mix(bend.y, b.y, drop), drop);
+  p.z = mix(a.z, b.z, ease);
   vec3 drift = vec3(
     sin(p.y * 0.011 + seed.y * 5.0) + 0.6 * sin(p.y * 0.027 + 2.0),
     cos(p.x * 0.010 + seed.z * 5.0),
     sin(p.x * 0.008 + seed.x * 6.0) * 1.6);
   p += drift * swirl * air * (0.35 + seed.z);
-  p.y += sag * air * (0.4 + seed.y);
 
   return Grain(p, ease, mix(from == 2 ? flowA : 0.5, from == 1 ? flowB : 0.5, ease));
 }
