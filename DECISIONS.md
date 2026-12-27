@@ -16,7 +16,7 @@ Made while Karam was asleep. Newest facts win, code beats the brief.
 
 ## Files
 
-10. **CV** is an untouched copy of the newest resume, `Karam Alnajjar Resume - Software.pdf` (25 December).
+10. **CV** is an untouched copy of `Karam Alnajjar Claude Resume.pdf`, the file Karam chose on 27 December.
 11. **Availability** was blank in the brief, so it isn't shown.
 
 ## Engineering
