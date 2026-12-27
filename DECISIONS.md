@@ -12,7 +12,7 @@ Made while Karam was asleep. Newest facts win, code beats the brief.
 6. **Added the tool-calling assistant.** It wasn't in the numbered list, but the brief names the OpenAI API as a core skill and every skill needs a project behind it.
 7. **Gym API included**, short, marked as a course project. It compiles. Its gaps are stated.
 8. **HalalCheck left out.** No code found.
-9. **No live demo link.** The Firebase version isn't deployed. See TODO_KARAM.md for the older one.
+9. **No live demo link.** The Firebase version isn't deployed. Karam decides about the older one.
 
 ## Files
 
@@ -27,3 +27,12 @@ Made while Karam was asleep. Newest facts win, code beats the brief.
 15. **Text protection happens in the shader.** Grains fade out inside the rectangles of text blocks, so contrast doesn't depend on luck.
 16. **The figure is original geometry**, generated in a Web Worker from signed distance functions. No model files.
 17. **Two plate forms** cover the second half of the page. The brief asked for four meanings, and these two share one.
+
+## Changed during the screenshot reviews
+
+18. **Transitions pour through a narrow point.** Straight paths looked like static at the midpoint.
+19. **"Under the hood" moved into the header.** As a floating button it covered text.
+20. **The contact pattern became rings.** The first simple Chladni mode looked like a football pitch.
+21. **The cursor pushes the figure at 12% of its normal strength.** At full strength, pointing at a muscle blew a hole in it.
+22. **The static version swaps pictures** when you change rest days or the model. Before, its numbers changed and its picture didn't.
+23. **"Built with Claude" is in the footer and README**, for the same reason as point 3.

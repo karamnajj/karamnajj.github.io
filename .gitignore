@@ -6,3 +6,6 @@ playwright-report/
 review/
 .env*
 .DS_Store
+
+# Private notes
+TODO_KARAM.md

@@ -36,7 +36,7 @@ Colour is never decoration. A coloured grain always encodes something: how recov
 
 1. Scroll is the only clock for form changes. The same scroll position always gives the same picture, in both directions.
 2. Every grain has mass. It leaves late, travels on an arc, lands and stops. No bounce.
-3. Each change has its own order. The name pours down and the body fills from the feet. The body unravels from the head. Tweets drop onto the plate.
+3. Each change has its own order and its own narrow point, so it reads as pouring and not as noise. The name pours down and the body fills from the feet. The body unravels from the head. Tweets drop onto the plate. The plate's lines bend into rings.
 4. The cursor is a hand, not a light. It pushes grains and they slide back.
 5. HTML text never animates in. It is there when the page is.
 6. Reduced motion gets stills of the same forms, in the same places.
@@ -49,7 +49,7 @@ Colour is never decoration. A coloured grain always encodes something: how recov
 | Figure | the recovery map in Training Intelligence, coloured by the app's own formula |
 | Sequence | 4,122 test tweets sorted by the model. Lane is the prediction, colour is the truth |
 | Plate, first tone | a Chladni figure: sand on a vibrating plate collects where the plate stays still |
-| Plate, second tone | a simpler, calmer pattern under the contact details |
+| Plate, second tone | plain rings under the contact details, spaced by the zeros of a Bessel function, as on a round plate driven from its centre |
 
 ## Checked against a generic AI-made portfolio
 
