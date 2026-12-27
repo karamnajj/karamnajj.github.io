@@ -1,0 +1,487 @@
+---
+import { Image } from 'astro:assets';
+import '../styles/global.css';
+import displayFont from '../fonts/anybody-latin-wdth-normal.woff2?url';
+import textFont from '../fonts/instrument-sans-latin-wght-normal.woff2?url';
+import Entry from '../components/Entry.astro';
+import tiBody from '../assets/ti-body.png';
+import tiStats from '../assets/ti-stats.png';
+import tiHistory from '../assets/ti-history.png';
+import { person, repos, skills, spoken } from '../data/site';
+import { describe, muscles, stateLabel, stateToken } from '../data/freshness';
+import { accuracy, percent, predicted, trainedOnPhrases, trainedOnTweets } from '../data/results';
+
+const title = `${person.name}, software engineering and AI/ML intern candidate`;
+const description =
+  'Second-year Computer Science student in Hungary seeking software engineering and AI/ML internships in Europe. Projects, code and CV.';
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const og = new URL('/og.png', Astro.site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: person.name,
+  url,
+  email: `mailto:${person.email}`,
+  jobTitle: 'Computer Science student',
+  description,
+  address: { '@type': 'PostalAddress', addressLocality: 'Pécs', addressCountry: 'HU' },
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'University of Pécs' },
+  sameAs: [person.github, person.linkedin],
+  knowsAbout: ['Python', 'Java', 'C', 'C++', 'SQL', 'OpenAI API', 'TensorFlow', 'Spring Boot'],
+};
+
+const lanes = [
+  { label: 'negative', token: 'lapis' },
+  { label: 'neutral', token: 'ink-soft' },
+  { label: 'positive', token: 'ochre' },
+] as const;
+const days = ['Today', '1 day', '2 days', '3 days'];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta name="theme-color" content="#d7dfda" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The name Karam Alnajjar formed from loose dark pigment" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {/* Decide before first paint whether stills or live particles fill the slots. */}
+    <script is:inline>
+      (function () {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        try {
+          var gl = document.createElement('canvas').getContext('webgl2');
+          if (!gl) return;
+          var lose = gl.getExtension('WEBGL_lose_context');
+          if (lose) lose.loseContext();
+          document.documentElement.classList.add('field');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <canvas id="field" aria-hidden="true"></canvas>
+
+    <header class="bar" data-quiet>
+      <a class="mark" href="#top">Karam Alnajjar</a>
+      <nav aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a class="keep" href="#contact">Contact</a>
+        <a class="keep cv" href={person.cv} download>CV</a>
+        <button class="hood-toggle needs-field" type="button" id="hood-toggle" aria-expanded="false" aria-controls="hood-panel">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="15" r="2.2"/><circle cx="10" cy="15" r="2.2"/><circle cx="16" cy="15" r="2.2"/><circle cx="7" cy="9.5" r="2.2"/><circle cx="13" cy="9.5" r="2.2"/><circle cx="12" cy="3.5" r="2.2"/></g></svg>
+          <span>Under the hood</span>
+        </button>
+      </nav>
+      <div id="hood-panel" class="hood" hidden>
+        <dl>
+          <div><dt>Frames per second</dt><dd id="hood-fps">–</dd></div>
+          <div><dt>Grains</dt><dd id="hood-count">–</dd></div>
+          <div><dt>Form</dt><dd id="hood-form">–</dd></div>
+        </dl>
+        <p>Every form is stored in a float texture. The vertex shader blends two of them, and scroll position picks the blend, so it runs the same forwards and backwards.</p>
+        <p>Your cursor drives a second shader. It keeps each grain’s offset and velocity in a texture and pulls it back with a damped spring.</p>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="top" class="hero" aria-label="Introduction">
+        <div class="over wrap">
+          <h1 id="name" data-form="name"><span>Karam</span> <span>Alnajjar</span></h1>
+          <div class="intro">
+            <div data-quiet>
+              <p class="role">{person.role}</p>
+              <p class="place">{person.location}</p>
+            </div>
+            <ul class="actions" data-quiet>
+              <li><a class="button primary" href={person.cv} download>Download CV</a></li>
+              <li><a class="button" href={person.github}>GitHub</a></li>
+              <li><a class="button" href={person.linkedin}>LinkedIn</a></li>
+              <li><a class="button" href={`mailto:${person.email}`}>Email</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="training" aria-labelledby="ti-title">
+        <div class="over wrap split">
+          <div class="copy">
+            <h2 id="ti-title" data-quiet>Training Intelligence</h2>
+            <Entry
+              name="Training Intelligence"
+              problem="A workout log tells you what you did. It doesn’t answer the question you walk into the gym with: what should I train today?"
+              built="I decided what the app should do and directed AI coding tools (Google AI Studio and Claude), which wrote the code. It logs workouts from a library of 95 exercises, maps recovery across 20 muscle groups, tracks records and estimated one-rep max, suggests the next weight, and has an AI coach that reads your history before it answers."
+              decision={{
+                title: 'The hard decision: one copy of the data',
+                body: 'The first version kept workouts in the browser, in a file on the server and in Firestore, then merged all three on every load. Each redeploy wiped the server file. Now Firestore is the only source, with an offline copy on the device, and records are calculated from workouts instead of stored. The app depends on Firebase as a result. In return, there is nothing left to drift apart.',
+              }}
+              stack="React, TypeScript, Express, Firebase Auth, Firestore, Gemini API"
+              status="Working. The Firebase version isn’t deployed yet."
+              repo={repos.training}
+            />
+          </div>
+
+          <div class="stage">
+            <figure class="body" aria-labelledby="body-caption">
+              <div class="slot figure-slot" data-form="figure">
+                <img class="still" src="/stills/figure.webp" alt="A standing figure made of pigment grains. Chest and upper back are red for tired, legs are ochre for recovering, abs and forearms are green for fresh." width="900" height="1200" loading="lazy" />
+              </div>
+              <figcaption id="body-caption" data-quiet>
+                <p class="readout" aria-live="polite">
+                  <strong id="muscle-name">Recovery map</strong>
+                  <span id="muscle-state"><span class="needs-field">Hover or tap a muscle</span></span>
+                </p>
+                <fieldset class="days">
+                  <legend>Rest for</legend>
+                  {days.map((d, i) => (
+                    <label><input type="radio" name="day" value={i} checked={i === 0} /><span>{d}</span></label>
+                  ))}
+                </fieldset>
+                <p class="legend">
+                  <span><i style="background:var(--madder)"></i>Tired</span>
+                  <span><i style="background:var(--ochre)"></i>Recovering</span>
+                  <span><i style="background:var(--verdigris)"></i>Fresh</span>
+                </p>
+                <p class="note">Demo data: the app’s sample athlete, scored by the app’s own recovery function.</p>
+                <details>
+                  <summary>All muscles as a list</summary>
+                  <ul class="muscles">
+                    {muscles.map((m) => (
+                      <li>
+                        <button type="button" data-muscle={m.id}>
+                          <i style={`background:var(--${stateToken[m.states[0]!]})`}></i>
+                          <span>{m.name}</span>
+                          <span class="state" title={describe(m, 0)}>{stateLabel[m.states[0]!]}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="over wrap">
+          <ul class="screens" aria-label="Screens from the app, showing demo data">
+            <li><Image src={tiBody} widths={[320, 480, 640]} sizes="(max-width: 700px) 70vw, 30vw" alt="Body map screen with front and back views coloured by recovery" /><p data-quiet>Recovery map</p></li>
+            <li><Image src={tiStats} widths={[320, 480, 640]} sizes="(max-width: 700px) 70vw, 30vw" alt="Analytics screen with a personal record, streak and weekly load" /><p data-quiet>Records and load</p></li>
+            <li><Image src={tiHistory} widths={[320, 480, 640]} sizes="(max-width: 700px) 70vw, 30vw" alt="Workout history screen listing sets, weights and records" /><p data-quiet>Workout history</p></li>
+          </ul>
+          <p class="note screens-note" data-quiet>Real screens, running locally with the app’s demo athlete.</p>
+        </div>
+      </section>
+
+      <section id="sentiment" class="sentiment" aria-labelledby="se-title">
+        <div class="over wrap">
+          <h2 id="se-title" data-quiet>83.5% accurate, until it reads a whole tweet</h2>
+          <figure aria-labelledby="flow-caption">
+            <div class="flow">
+              <div class="slot flow-slot" data-form="sequence">
+                <img class="still" src="/stills/sequence.webp" alt="A stream of grains splits into three lanes: predicted negative, neutral and positive. Grains in the wrong lane keep the colour of their true label." width="1600" height="700" loading="lazy" />
+              </div>
+              <ul class="lanes">
+                {lanes.slice().reverse().map((l) => {
+                  const lane = l.label === 'negative' ? 0 : l.label === 'neutral' ? 1 : 2;
+                  return (
+                    <li data-quiet>
+                      Read as {l.label}
+                      <span data-lane={lane} data-phrases={predicted(trainedOnPhrases, lane)} data-tweets={predicted(trainedOnTweets, lane)}>{predicted(trainedOnTweets, lane)}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+            <figcaption id="flow-caption" data-quiet>
+              <fieldset class="days models">
+                <legend>Model trained on</legend>
+                <label><input type="radio" name="model" value="phrases" data-accuracy={percent(accuracy(trainedOnPhrases))} /><span>picked phrases</span></label>
+                <label><input type="radio" name="model" value="tweets" data-accuracy={percent(accuracy(trainedOnTweets))} checked /><span>full tweets</span></label>
+              </fieldset>
+              <p class="readout" aria-live="polite"><strong id="model-accuracy">{percent(accuracy(trainedOnTweets))}</strong> of 4,122 full test tweets read correctly</p>
+              <p class="legend">
+                <span>True label:</span>
+                {lanes.map((l) => <span><i style={`background:var(--${l.token})`}></i>{l.label}</span>)}
+              </p>
+            </figcaption>
+          </figure>
+          <div class="narrow">
+            <Entry
+              name="sentiment classifier"
+              problem="I followed a Keras tutorial that trains an LSTM on phrases a person had already picked out for their sentiment. It scored 83.5%. A new tweet doesn’t come with that phrase."
+              built="So I tested it on whole tweets, and it fell to 57.1%. Training on whole tweets brought it back to 68.4%. The rebuilt pipeline has a baseline, a fixed split and saved results. Its code was written with AI assistance (Claude)."
+              decision={{
+                title: 'The hard decision: not calling it a win',
+                body: 'A plain TF-IDF and logistic regression baseline gets 67.4%. The LSTM beats it by one point, on one random seed. That could be noise, so the repo says so. Next I’d run more seeds and try a small pretrained transformer.',
+              }}
+              stack="Python, TensorFlow/Keras, scikit-learn, pandas"
+              status="Working. Trained and tested, not deployed."
+              repo={repos.sentiment}
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="more" aria-label="Smaller projects">
+        <div class="over wrap pair">
+          <article>
+            <h3 data-quiet>Tool-calling assistant</h3>
+            <Entry
+              name="assistant"
+              problem="Agent frameworks hide the loop that makes them work. I wanted to write that loop myself."
+              built="A command-line chat on the OpenAI Responses API. The model asks for a Python function, my code runs it and sends the result back, and the model finishes its answer. Smaller scripts next to it return recipes and film picks as typed Pydantic objects."
+              decision={{
+                title: 'The hard part: what goes in the history',
+                body: 'The model needs both its own function call and the output, tied together by call_id. Leave one out and the next turn breaks. The weather function returns a fixed value on purpose, because the loop was the point.',
+              }}
+              stack="Python, OpenAI API, Pydantic"
+              status="Learning project, working"
+              repo={repos.openai}
+            />
+          </article>
+          <article>
+            <h3 data-quiet>Gym management API</h3>
+            <Entry
+              name="gym API"
+              problem="A gym needs members, trainers, plans and bookings in one place, and the front desk needs to query them."
+              built="A Spring Boot REST API over MySQL, with controller, service and repository layers, Swagger docs, and an aspect that logs every service call."
+              decision={{
+                title: 'The hard decision: where the logic lives',
+                body: 'Plain reads and writes go through JPA. Adding a member, counting members and changing a booking’s status can go through stored procedures in MySQL. It works, but it splits the logic over two places. And passwords are stored as plain text with no login, so that is the first thing I’d fix.',
+              }}
+              stack="Java 17, Spring Boot, Spring Data JPA, MySQL"
+              status="Course project, finished"
+            />
+          </article>
+        </div>
+      </section>
+
+      <div class="rest over wrap">
+        <div class="rest-copy">
+          <section id="skills" aria-labelledby="sk-title">
+            <h2 id="sk-title" data-quiet>Skills, and where I used them</h2>
+            {skills.map((g) => (
+              <div class="skill-group" data-quiet>
+                <h3>{g.group}</h3>
+                <dl>
+                  {g.rows.map(([skill, where]) => <div><dt>{skill}</dt><dd>{where}</dd></div>)}
+                </dl>
+              </div>
+            ))}
+          </section>
+          <section id="about" aria-labelledby="ab-title">
+            <h2 id="ab-title" data-quiet>About</h2>
+            <p class="about" data-quiet>
+              I’m a second-year Computer Science student at the University of Pécs, in Hungary. I learned C in Harvard’s CS50x, and I write Python and Java now. I use AI tools to build things bigger than I could write alone, and I tell you when I do. Outside class I help run events for exchange students as an Erasmus Student Network mentor.
+            </p>
+            <p class="spoken" data-quiet>I speak {spoken}.</p>
+          </section>
+        </div>
+        <div class="plate-col">
+          <figure class="plate">
+            <div class="slot plate-slot" data-form="plate">
+              <img class="still" src="/stills/plate.webp" alt="" width="900" height="900" loading="lazy" />
+            </div>
+            <figcaption data-quiet>A Chladni figure. Sand on a vibrating plate collects where the plate stays still.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <section id="contact" class="contact on-plate" aria-labelledby="co-title">
+        <div class="over wrap">
+          <h2 id="co-title" data-quiet>Hiring interns? Email me.</h2>
+          <div class="reach" data-quiet>
+            <a class="button big" href={`mailto:${person.email}`}>{person.email}</a>
+            <button class="button ghost" type="button" id="copy" data-email={person.email} hidden>Copy email</button>
+            <span id="copied" role="status"></span>
+          </div>
+          <ul class="also" data-quiet>
+            <li><a href={person.cv} download>Download CV</a></li>
+            <li><a href={person.github}>GitHub</a></li>
+            <li><a href={person.linkedin}>LinkedIn</a></li>
+          </ul>
+        </div>
+        <div class="slot rest-slot" data-form="rest">
+          <img class="still" src="/stills/rest.webp" alt="" width="1600" height="600" loading="lazy" />
+        </div>
+        <p class="over wrap colophon" data-quiet>Built with Claude, from my brief. Fonts: Anybody and Instrument Sans.</p>
+      </section>
+    </main>
+
+
+    <script>
+      import '../scripts/page';
+    </script>
+  </body>
+</html>
+
+<style>
+  .bar {
+    position: fixed; z-index: 10; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center;
+    gap: var(--s4); padding: 0 var(--gutter); min-height: 60px; background: var(--ground-lift); border-bottom: 1px solid var(--rule);
+  }
+  .bar a { text-decoration: none; padding: var(--s3) 0; }
+  .bar nav a:hover { text-decoration: underline; }
+  .mark { font-family: var(--display); font-stretch: 130%; font-weight: 800; font-size: 17px; letter-spacing: -0.01em; white-space: nowrap; }
+  .bar nav { display: flex; align-items: center; gap: var(--s5); font-size: 17px; }
+  .bar .cv { font-weight: 700; color: var(--madder); }
+
+  .hero .wrap { min-height: 100svh; padding-top: 60px; display: grid; grid-template-rows: 1fr auto; grid-template-columns: minmax(0, 1fr); }
+  h1 {
+    align-self: center; font-family: var(--display); font-stretch: 150%; font-weight: 850; text-transform: uppercase;
+    font-size: min(10.8vw, 183px, 31svh); line-height: .86; letter-spacing: -0.035em; margin: var(--s5) 0;
+    width: max-content;
+  }
+  h1 span { display: block; }
+  :global(.field-live) h1 { opacity: 0; }
+  .intro { display: flex; justify-content: space-between; align-items: end; gap: var(--s5) var(--s7); flex-wrap: wrap; padding-bottom: var(--s6); }
+  .role { font-size: clamp(21px, 2vw, 30px); line-height: 1.25; font-weight: 500; max-width: 27em; }
+  .place { color: var(--ink-soft); margin-top: var(--s2); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--s3); }
+
+  .training { padding-top: var(--s8); }
+  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s7); }
+  .copy { display: grid; gap: var(--s6); align-content: start; padding: 12vh 0 var(--s8); }
+  .stage { position: relative; }
+  .body { position: sticky; top: 76px; display: grid; grid-template-columns: minmax(0, 1fr) 210px; align-items: end; gap: var(--s4); }
+  .figure-slot { height: min(calc(100svh - 110px), 860px); touch-action: pan-y; }
+  .body figcaption { display: grid; gap: var(--s4); padding-bottom: var(--s5); font-size: 16px; max-height: calc(100svh - 110px); overflow: auto; padding: 0 4px var(--s5); }
+  .readout strong { display: block; font: 800 24px/1.15 var(--display); font-stretch: 120%; }
+  .body .readout { min-height: 78px; }
+  .note { font-size: 16px; line-height: 1.45; color: var(--ink-soft); }
+  .legend { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); }
+  .legend i, .muscles i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 8px; }
+  .days { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; min-width: 0; }
+  .days legend { padding: 0; margin-bottom: var(--s2); }
+  .days label { position: relative; cursor: pointer; }
+  .days input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; width: 100%; height: 100%; }
+  .days span { display: grid; place-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--ink); margin: 0 -1px -1px 0; background: var(--ground); }
+  .days label:hover span { background: var(--ground-lift); }
+  .days input:checked + span { background: var(--ink); color: var(--ground); }
+  .days input:focus-visible + span { outline: 3px solid var(--madder); outline-offset: 2px; position: relative; z-index: 1; }
+  .body .days label { flex: 1 0 50%; }
+  summary { cursor: pointer; padding: var(--s2) 0; text-decoration: underline; text-underline-offset: 4px; }
+  .muscles { max-height: 250px; overflow: auto; border-top: 1px solid var(--rule); }
+  .muscles button { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; width: 100%; min-height: 36px; border: 0; border-bottom: 1px solid var(--rule); background: none; font: inherit; color: inherit; text-align: left; padding: 0 2px; cursor: pointer; }
+  .muscles button:hover, .muscles button[aria-pressed='true'] { background: var(--ground-lift); }
+  .muscles .state { color: var(--ink-soft); font-size: 15px; }
+
+  .screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); max-width: 1080px; padding-top: var(--s6); }
+  .screens img { border-radius: 10px; width: 100%; }
+  .screens p { margin-top: var(--s3); }
+  .screens-note { margin-top: var(--s4); }
+
+  .sentiment { padding: var(--s9) 0 var(--s8); }
+  .sentiment h2 { max-width: 17em; }
+  .flow { display: grid; grid-template-columns: minmax(0, 1fr) 190px; margin-top: var(--s5); }
+  .flow-slot { height: clamp(300px, 56svh, 560px); margin-left: calc(var(--gutter) * -1); }
+  .lanes { display: grid; grid-template-rows: repeat(3, 1fr); }
+  .lanes li { align-self: center; padding-left: var(--s4); line-height: 1.3; }
+  .lanes span { display: block; font: 800 24px/1.2 var(--display); font-stretch: 120%; font-variant-numeric: tabular-nums; }
+  .sentiment figcaption { display: flex; flex-wrap: wrap; gap: var(--s4) var(--s6); align-items: end; padding: var(--s4) 0 var(--s7); }
+  .sentiment .readout { max-width: 16em; line-height: 1.35; }
+  .sentiment .readout strong { font-size: 38px; }
+  .narrow { max-width: 780px; margin-left: calc((100% - 48px) / 12 * 5); }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s7); padding-bottom: var(--s8); }
+  article { display: grid; gap: var(--s4); align-content: start; }
+
+  .rest { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s7); padding-top: var(--s7); padding-bottom: var(--s9); }
+  .rest-copy { display: grid; gap: var(--s8); }
+  .skill-group { margin-top: var(--s6); }
+  .skill-group h3 { font-size: 22px; }
+  .skill-group dl { margin-top: var(--s3); border-top: 2px solid var(--ink); }
+  .skill-group dl div { display: grid; grid-template-columns: 1fr 1.1fr; gap: var(--s4); padding: var(--s3) 0; border-bottom: 1px solid var(--rule); }
+  .skill-group dt { font-weight: 600; }
+  .skill-group dd { color: var(--ink-soft); }
+  .about { font-size: clamp(21px, 1.9vw, 27px); line-height: 1.45; margin-top: var(--s5); max-width: 34em; }
+  .spoken { margin-top: var(--s4); color: var(--ink-soft); }
+  .plate { position: sticky; top: 14vh; }
+  .plate-slot { aspect-ratio: 1; max-height: 72svh; width: 100%; }
+  .plate figcaption { font-size: 16px; color: var(--ink-soft); max-width: 24em; margin: var(--s3) auto 0; }
+
+  .contact { background: var(--plate); color: var(--sand); min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; padding-top: 112px; }
+  .contact h2 { font-size: clamp(38px, 5.4vw, 88px); font-stretch: 140%; }
+  .contact .wrap { width: 100%; }
+  .reach { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4); margin-top: var(--s5); }
+  .on-plate .button { background: var(--sand); color: var(--plate); border-color: var(--sand); }
+  .on-plate .button:hover { background: #fff; }
+  .on-plate .ghost { background: var(--plate); color: var(--sand); }
+  .on-plate .ghost:hover { background: var(--sand); color: var(--plate); }
+  .button.big { font-size: clamp(18px, 1.7vw, 24px); min-height: 62px; padding-inline: var(--s5); }
+  .also { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); margin-top: var(--s4); }
+  .also a { display: inline-block; padding: var(--s2) 0; }
+  .rest-slot { min-height: 260px; }
+  .colophon { padding-block: var(--s3) var(--s4); font-size: 16px; text-align: right; }
+
+  .hood-toggle { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .hood-toggle:hover span { text-decoration: underline; text-underline-offset: 4px; }
+  .hood { position: absolute; right: var(--gutter); top: 68px; width: min(350px, calc(100vw - 40px)); background: var(--ground-lift); border: 1px solid var(--ink); padding: var(--s4); font-size: 16px; line-height: 1.45; }
+  .hood dl div { display: flex; justify-content: space-between; border-bottom: 1px solid var(--rule); padding: var(--s1) 0; }
+  .hood dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .hood p { margin-top: var(--s3); }
+
+  @media (max-width: 1180px) {
+    .body { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .figure-slot { height: min(calc(100svh - 330px), 640px); min-height: 340px; }
+    .body figcaption { overflow: visible; max-height: none; gap: var(--s3); }
+    .body .days label { flex: 1; }
+    .body .days span { padding: 0 6px; }
+    .body .readout { min-height: 0; }
+    .body details { display: none; }
+    .split { gap: var(--s6); }
+  }
+  @media (max-width: 860px) {
+    .bar nav a:not(.keep) { display: none; }
+    .bar nav { gap: var(--s4); }
+    h1 { font-size: min(16vw, 24svh); font-stretch: 100%; line-height: .92; }
+    .intro { padding-bottom: var(--s5); }
+    .hood-toggle { width: 44px; justify-content: center; margin-right: -12px; }
+    .hood-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .training { padding-top: var(--s7); }
+    .split, .pair, .rest { grid-template-columns: minmax(0, 1fr); }
+    .stage { order: -1; }
+    .body { position: static; }
+    .figure-slot { height: 68svh; }
+    .body details { display: block; }
+    .copy { padding: 0 0 var(--s6); gap: var(--s5); }
+    .screens { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); gap: var(--s4); }
+    .screens li { flex: 0 0 70%; scroll-snap-align: center; }
+    .sentiment { padding: var(--s8) 0 var(--s7); }
+    .flow { grid-template-columns: minmax(0, 1fr) 92px; }
+    .flow-slot { height: 52svh; }
+    .lanes li { font-size: 16px; padding-left: var(--s2); }
+    .lanes span { font-size: 20px; }
+    .narrow { margin-left: 0; }
+    .rest-copy { gap: var(--s7); }
+    .plate-col { order: -1; }
+    .plate { position: static; }
+    .plate-slot { aspect-ratio: 1.15; }
+    .rest { padding-top: 0; padding-bottom: var(--s8); }
+    .button.big { padding-inline: var(--s4); }
+  }
+  @media (max-width: 480px) {
+    .actions .button { padding-inline: 15px; }
+    .skill-group dl div { grid-template-columns: 1fr; gap: 0; }
+    .mark { font-size: 15px; }
+  }
+</style>

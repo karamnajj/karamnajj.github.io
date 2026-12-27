@@ -1,0 +1,37 @@
+---
+/** The facts every project has to answer, in the same order each time. */
+interface Props {
+  problem: string;
+  built: string;
+  decision: { title: string; body: string };
+  stack: string;
+  status: string;
+  repo?: string;
+  name: string;
+}
+const { problem, built, decision, stack, status, repo, name } = Astro.props;
+---
+<div class="entry">
+  <p class="lead" data-quiet>{problem}</p>
+  <p data-quiet>{built}</p>
+  <div class="decision" data-quiet>
+    <p class="title"><strong>{decision.title}</strong></p>
+    <p>{decision.body}</p>
+  </div>
+  <dl data-quiet>
+    <div><dt>Stack</dt><dd>{stack}</dd></div>
+    <div><dt>Status</dt><dd>{status}</dd></div>
+  </dl>
+  {repo && <p data-quiet><a class="repo" href={repo}>Read the {name} code on GitHub</a></p>}
+</div>
+
+<style>
+  .entry { display: grid; gap: var(--s5); }
+  .lead { font-size: clamp(20px, 1.7vw, 24px); line-height: 1.4; }
+  .title { margin-bottom: var(--s2); }
+  .decision { border-top: 2px solid var(--ink); padding-top: var(--s4); max-width: 62ch; }
+  dl { display: grid; gap: var(--s3); max-width: 62ch; }
+  dl div { display: grid; grid-template-columns: 72px 1fr; gap: var(--s4); }
+  dt { color: var(--ink-soft); }
+  .repo { font-weight: 600; color: var(--madder); }
+</style>
