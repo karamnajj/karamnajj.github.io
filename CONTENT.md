@@ -25,7 +25,7 @@ Source: github.com/karamnajj/training-intelligence-app (public) and the local wo
 - The AI coach exists in the code. The server verifies a Firebase ID token, rate-limits, and tries four Gemini models in order.
 - 21 unit tests in 3 files, all passing when run on a scratch copy.
 - "I built this by directing AI coding tools (Google AI Studio and Claude), which wrote the code." (its README)
-- "This is the Firebase version of the app, which isn't deployed yet." (its README)
+- The Firebase version is online since December 2026 (Karam)
 - Data decision: three copies (browser, server file, Firestore) merged on each load became one Firestore copy with an offline cache. The server file was wiped on every restart. (RELIABILITY_UPGRADE.md)
 
 ### Demo data for the particle figure

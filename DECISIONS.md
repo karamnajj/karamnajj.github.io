@@ -12,7 +12,7 @@ Made while Karam was asleep. Newest facts win, code beats the brief.
 6. **Added the tool-calling assistant.** It wasn't in the numbered list, but the brief names the OpenAI API as a core skill and every skill needs a project behind it.
 7. **Gym API included**, short, marked as a course project. It compiles. Its gaps are stated.
 8. **HalalCheck left out.** No code found.
-9. **No live demo link.** The Firebase version isn't deployed. Karam decides about the older one.
+9. **No live demo link.** The Firebase version is online, but Karam decides when to link to it.
 
 ## Files
 
