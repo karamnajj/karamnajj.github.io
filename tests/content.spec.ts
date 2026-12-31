@@ -5,7 +5,8 @@ test('says who, what, where and how to get the CV without scrolling', async ({ p
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Karam Alnajjar');
   await expect(page.getByText('Computer Science student seeking software engineering and AI/ML internships')).toBeInViewport();
-  await expect(page.getByText('Pécs, Hungary', { exact: true })).toBeInViewport();
+  await expect(page.getByText('Hungary, available to work in Budapest', { exact: true })).toBeInViewport();
+  await expect(page.getByText('GPA 4.8/5. I build with')).toBeInViewport();
   const main = page.getByRole('region', { name: 'Introduction' });
   for (const name of ['Download CV', 'GitHub', 'LinkedIn', 'Email']) {
     await expect(main.getByRole('link', { name, exact: true })).toBeInViewport();
@@ -16,7 +17,7 @@ test('all content is in the HTML before any script runs', async ({ browser }) =>
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto('/');
-  for (const name of ['Karam Alnajjar', 'Training Intelligence', '83.5% accurate, until it reads a whole tweet', 'Tool-calling assistant', 'Gym management API', 'Skills, and where I used them', 'About', 'Hiring interns? Email me.']) {
+  for (const name of ['Karam Alnajjar', 'Training Intelligence', '83.5% accurate, until it reads a whole tweet', 'Tool-calling assistant', 'Gym management API', 'Experience and education', 'Marketing Analytics Intern', 'Skills, and where I used them', 'About', 'Hiring interns? Email me.']) {
     await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
   }
   await expect(page.locator('.still').first()).toBeVisible();

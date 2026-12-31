@@ -7,7 +7,7 @@ import Entry from '../components/Entry.astro';
 import tiBody from '../assets/ti-body.png';
 import tiStats from '../assets/ti-stats.png';
 import tiHistory from '../assets/ti-history.png';
-import { person, repos, skills, spoken } from '../data/site';
+import { history, person, repos, skills, spoken } from '../data/site';
 import { describe, muscles, stateLabel, stateToken } from '../data/freshness';
 import { accuracy, percent, predicted, trainedOnPhrases, trainedOnTweets } from '../data/results';
 
@@ -82,8 +82,8 @@ const days = ['Today', '1 day', '2 days', '3 days'];
     <header class="bar">
       <a class="mark" href="#top">Karam Alnajjar</a>
       <nav aria-label="Main">
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
+        <a class="keep" href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
         <a href="#about">About</a>
         <a class="keep" href="#contact">Contact</a>
         <a class="keep cv" href={person.cv} download>CV</a>
@@ -110,6 +110,7 @@ const days = ['Today', '1 day', '2 days', '3 days'];
           <div class="intro">
             <div data-quiet>
               <p class="role">{person.role}</p>
+              <p class="proof">{person.proof}</p>
               <p class="place">{person.location}</p>
             </div>
             <ul class="actions" data-quiet>
@@ -128,14 +129,14 @@ const days = ['Today', '1 day', '2 days', '3 days'];
             <h2 id="ti-title" data-quiet>Training Intelligence</h2>
             <Entry
               name="Training Intelligence"
-              problem="A workout log tells you what you did. It doesn’t answer the question you walk into the gym with: what should I train today?"
-              built="I decided what the app should do and directed AI coding tools (Google AI Studio and Claude), which wrote the code. It logs workouts from a library of 95 exercises, maps recovery across 20 muscle groups, tracks records and estimated one-rep max, suggests the next weight, and has an AI coach that reads your history before it answers."
+              problem="A fitness app for the question a workout log can’t answer: what should I train today?"
+              built="It maps recovery across 20 muscle groups, logs workouts from a library of 95 exercises, suggests the next weight, and has an AI coach that reads your history before it answers. I decided what the app should do and directed AI coding tools (Google AI Studio and Claude) to write the code."
               decision={{
                 title: 'The hard decision: one copy of the data',
                 body: 'The first version kept workouts in the browser, in a file on the server and in Firestore, then merged all three on every load. Each redeploy wiped the server file. Now Firestore is the only source, with an offline copy on the device, and records are calculated from workouts instead of stored. The app depends on Firebase as a result. In return, there is nothing left to drift apart.',
               }}
               stack="React, TypeScript, Express, Firebase Auth, Firestore, Gemini API"
-              status="Working. The Firebase version isn’t deployed yet."
+              status="Around 10 people tried an earlier version. The new Firebase version works but isn’t deployed yet."
               repo={repos.training}
             />
           </div>
@@ -241,14 +242,15 @@ const days = ['Today', '1 day', '2 days', '3 days'];
         </div>
       </section>
 
-      <section class="more" aria-label="Smaller projects">
+      <section class="more" aria-labelledby="mo-title">
+        <div class="over wrap"><h2 id="mo-title" data-quiet>Two I coded myself</h2></div>
         <div class="over wrap pair">
           <article>
             <h3 data-quiet>Tool-calling assistant</h3>
             <Entry
               name="assistant"
               problem="Agent frameworks hide the loop that makes them work. I wanted to write that loop myself."
-              built="A command-line chat on the OpenAI Responses API. The model asks for a Python function, my code runs it and sends the result back, and the model finishes its answer. Smaller scripts next to it return recipes and film picks as typed Pydantic objects."
+              built="So I did, as a command-line chat on the OpenAI Responses API. The model asks for a Python function, my code runs it and sends the result back, and the model finishes its answer. Smaller scripts next to it return recipes and film picks as typed Pydantic objects."
               decision={{
                 title: 'The hard part: what goes in the history',
                 body: 'The model needs both its own function call and the output, tied together by call_id. Leave one out and the next turn breaks. The weather function returns a fixed value on purpose, because the loop was the point.',
@@ -263,7 +265,7 @@ const days = ['Today', '1 day', '2 days', '3 days'];
             <Entry
               name="gym API"
               problem="A gym needs members, trainers, plans and bookings in one place, and the front desk needs to query them."
-              built="A Spring Boot REST API over MySQL, with controller, service and repository layers, Swagger docs, and an aspect that logs every service call."
+              built="I built the whole Spring Boot REST API solo, over MySQL, with controller, service and repository layers, Swagger docs, and an aspect that logs every service call."
               decision={{
                 title: 'The hard decision: where the logic lives',
                 body: 'Plain reads and writes go through JPA. Adding a member, counting members and changing a booking’s status can go through stored procedures in MySQL. It works, but it splits the logic over two places. And passwords are stored as plain text with no login, so that is the first thing I’d fix.',
@@ -277,6 +279,18 @@ const days = ['Today', '1 day', '2 days', '3 days'];
 
       <div class="rest over wrap">
         <div class="rest-copy">
+          <section id="experience" aria-labelledby="ex-title">
+            <h2 id="ex-title" data-quiet>Experience and education</h2>
+            <ul class="history">
+              {history.map((h) => (
+                <li data-quiet>
+                  <div class="row"><h3>{h.what}</h3>{h.when && <p>{h.when}</p>}</div>
+                  <p class="where">{h.where}</p>
+                  <p>{h.detail}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
           <section id="skills" aria-labelledby="sk-title">
             <h2 id="sk-title" data-quiet>Skills, and where I used them</h2>
             {skills.map((g) => (
@@ -323,7 +337,7 @@ const days = ['Today', '1 day', '2 days', '3 days'];
         <div class="slot rest-slot" data-form="rest">
           <picture><source media="(max-width: 860px)" srcset="/stills/rest-narrow.webp" /><img class="still" src="/stills/rest.webp" alt="" width="1600" height="600" loading="lazy" /></picture>
         </div>
-        <p class="over wrap colophon" data-quiet>Built with Claude, from my brief. Fonts: Anybody and Instrument Sans.</p>
+        <p class="over wrap colophon" data-quiet>Built with Claude, from my brief. <a href={`${person.github}/karamnajj.github.io/blob/main/HOW_IT_WORKS.md`}>How this page works</a>. Fonts: Anybody and Instrument Sans.</p>
       </section>
     </main>
 
@@ -355,7 +369,8 @@ const days = ['Today', '1 day', '2 days', '3 days'];
   :global(.field-live) h1 { opacity: 0; }
   .intro { display: flex; justify-content: space-between; align-items: end; gap: var(--s5) var(--s7); flex-wrap: wrap; padding-bottom: var(--s6); }
   .role { font-size: clamp(21px, 2vw, 30px); line-height: 1.25; font-weight: 500; max-width: 27em; }
-  .place { color: var(--ink-soft); margin-top: var(--s2); }
+  .proof { margin-top: var(--s3); }
+  .place { color: var(--ink-soft); margin-top: var(--s1); }
   .actions { display: flex; flex-wrap: wrap; gap: var(--s3); }
 
   .training { padding-top: var(--s8); }
@@ -402,11 +417,17 @@ const days = ['Today', '1 day', '2 days', '3 days'];
   .sentiment .readout strong { font-size: 38px; }
   .narrow { max-width: 780px; margin-left: calc((100% - 48px) / 12 * 5); }
 
+  .more h2 { margin-bottom: var(--s6); }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s7); padding-bottom: var(--s8); }
   article { display: grid; gap: var(--s4); align-content: start; }
 
   .rest { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s7); padding-top: var(--s7); padding-bottom: var(--s9); }
   .rest-copy { display: grid; gap: var(--s8); }
+  .history { margin-top: var(--s5); border-top: 2px solid var(--ink); }
+  .history li { padding: var(--s4) 0; border-bottom: 1px solid var(--rule); display: grid; gap: var(--s1); }
+  .history .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s1) var(--s4); }
+  .history h3 { font-size: 22px; }
+  .history .row p, .history .where { color: var(--ink-soft); }
   .skill-group { margin-top: var(--s6); }
   .skill-group h3 { font-size: 22px; }
   .skill-group dl { margin-top: var(--s3); border-top: 2px solid var(--ink); }
@@ -451,19 +472,20 @@ const days = ['Today', '1 day', '2 days', '3 days'];
     .split { gap: var(--s6); }
   }
   @media (max-width: 860px) {
-    .bar nav a:not(.keep) { display: none; }
     .bar nav { gap: var(--s4); }
     h1 { font-size: min(16vw, 24svh); font-stretch: 100%; line-height: .92; }
     .intro { padding-bottom: var(--s5); }
-    .hood-toggle { width: 44px; justify-content: center; margin-right: -12px; }
-    .hood-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .hood-toggle, .hood { display: none; }
     .training { padding-top: var(--s7); }
     .split, .pair, .rest { grid-template-columns: minmax(0, 1fr); }
-    .stage { order: -1; }
+    /* Title and one-line pitch come first, then the figure, then the detail. */
+    .copy, .training :global(.entry) { display: contents; }
+    .split { gap: var(--s5); padding-bottom: var(--s6); }
+    .stage { order: 1; }
+    .training :global(.entry > :not(.lead)) { order: 2; }
     .body { position: static; }
     .figure-slot { height: 68svh; }
     .body details { display: block; }
-    .copy { padding: 0 0 var(--s6); gap: var(--s5); }
     .screens { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); gap: var(--s4); }
     .screens li { flex: 0 0 70%; scroll-snap-align: center; }
     .sentiment { padding: var(--s8) 0 var(--s7); }
@@ -479,9 +501,18 @@ const days = ['Today', '1 day', '2 days', '3 days'];
     .rest { padding-top: 0; padding-bottom: var(--s8); }
     .button.big { padding-inline: var(--s4); }
   }
+  @media (max-width: 600px) {
+    .bar nav a:not(.keep) { display: none; }
+  }
   @media (max-width: 480px) {
     .actions .button { padding-inline: 15px; }
     .skill-group dl div { grid-template-columns: 1fr; gap: 0; }
-    .mark { font-size: 15px; }
+    .bar { gap: var(--s3); }
+    .bar nav { gap: var(--s3); font-size: 16px; }
+    .mark { font-size: 14px; font-stretch: 95%; }
+  }
+  @media (max-width: 350px) {
+    .bar nav { gap: 10px; font-size: 15px; }
+    .mark { font-size: 13px; }
   }
 </style>

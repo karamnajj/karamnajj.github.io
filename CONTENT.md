@@ -14,6 +14,8 @@ Rule: if the code and the brief disagree, the code wins and the difference is lo
 | CS50x (HarvardX), AI Fluency (Anthropic) | resume |
 | ESN mentor since June 2026 | resume |
 | Arabic native, English fluent, Italian A2-B1, Turkish conversational, German learning | brief, resume |
+| GPA 4.8/5, expected graduation June 2028, available to work in Budapest | resume |
+| Marketing Analytics Intern, MomentoAI, April 2024 to June 2025: Google Analytics, A/B tests, segmenting about 80,000 users | resume |
 
 ## Training Intelligence
 
@@ -31,6 +33,8 @@ Source: github.com/karamnajj/training-intelligence-app (public) and the local wo
 ### Demo data for the particle figure
 
 `src/data/freshness.json` was produced by running the app's real `calculateMuscleExposures()` on its built-in guest athlete, at four points in time. It is demo data and labelled that way. `pectoralis_major` is left out because it duplicates the three chest regions, so the figure shows 19 regions.
+
+- Around 10 people tried an earlier version: Karam's own count, from the resume. Nothing in the code can confirm it.
 
 ## Tweet sentiment
 
@@ -65,5 +69,4 @@ Source: the zipped course project in the Backend Technologies folder. No public 
 
 ## Left out on purpose
 
-- "Around 10 early users": on the resume, but nothing in the code can confirm it.
 - HalalCheck: no code found on this machine.

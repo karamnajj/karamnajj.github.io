@@ -57,6 +57,7 @@ test('switching the sentiment model updates the numbers', async ({ page }) => {
 });
 
 test('under the hood shows live numbers and closes with Escape', async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) <= 860, 'the panel is for wide screens');
   await live(page);
   const toggle = page.getByRole('button', { name: 'Under the hood' });
   await toggle.click();

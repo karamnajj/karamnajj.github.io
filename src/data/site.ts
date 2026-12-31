@@ -1,7 +1,8 @@
 export const person = {
   name: 'Karam Alnajjar',
   role: 'Computer Science student seeking software engineering and AI/ML internships',
-  location: 'Pécs, Hungary',
+  proof: 'BSc at the University of Pécs, GPA 4.8/5. I build with Python, Java and LLM APIs.',
+  location: 'Hungary, available to work in Budapest',
   email: 'karamnajj79@gmail.com',
   github: 'https://github.com/karamnajj',
   linkedin: 'https://www.linkedin.com/in/karam-alnajjar/',
@@ -45,6 +46,27 @@ export const skills: { group: string; rows: [skill: string, where: string][] }[]
       ['React, TypeScript, Express', 'Training Intelligence'],
       ['Firebase Auth, Firestore rules', 'Training Intelligence'],
     ],
+  },
+];
+
+export const history: { what: string; where: string; when: string; detail: string }[] = [
+  {
+    what: 'Marketing Analytics Intern',
+    where: 'MomentoAI, an AI startup (remote)',
+    when: 'April 2024 – June 2025',
+    detail: 'Analysed website traffic in Google Analytics, ran A/B tests, and segmented an audience of about 80,000 users.',
+  },
+  {
+    what: 'BSc Computer Science',
+    where: 'University of Pécs, Hungary',
+    when: 'Sept 2025 – June 2028 (expected)',
+    detail: 'GPA 4.8/5. Data structures and algorithms, databases, backend architecture, web programming.',
+  },
+  {
+    what: 'Certificates',
+    where: 'HarvardX and Anthropic',
+    when: '',
+    detail: 'CS50x, and AI Fluency: Framework & Foundations.',
   },
 ];
 

@@ -36,3 +36,11 @@ Made while Karam was asleep. Newest facts win, code beats the brief.
 21. **The cursor pushes the figure at 12% of its normal strength.** At full strength, pointing at a muscle blew a hole in it.
 22. **The static version swaps pictures** when you change rest days or the model. Before, its numbers changed and its picture didn't.
 23. **"Built with Claude" is in the footer and README**, for the same reason as point 3.
+
+## After the design critique, 31 December
+
+- **Proof on the first screen.** GPA, stack and location sit under the role.
+- **Experience and education** has its own section. The MomentoAI entry covers analytics only, since the brief leaves out email marketing.
+- **The CV and the site now make the same claims.** The CV gives the whole-tweet result next to 83.5%, and the site mentions the early testers.
+- **AI help is still stated, after what the app does.** The two projects Karam coded himself share a heading that says so.
+- **Phones:** title and pitch come before the figure, Projects stays in the header, and Under the hood is for wide screens only. The footer links to HOW_IT_WORKS.md instead.
